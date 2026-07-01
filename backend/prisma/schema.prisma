@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  monthlyIncome Float        @default(0)
+  savingsGoal  Float        @default(0)
+  createdAt    DateTime      @default(now())
+  transactions Transaction[]
+  goals        Goal[]
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Float
+  category  String   // food, transport, entertainment, utilities, health, shopping, other
+  note      String?
+  date      DateTime @default(now())
+  type      String   // income | expense
+  createdAt DateTime @default(now())
+}
+
+model Goal {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  targetAmount Float
+  savedAmount  Float   @default(0)
+  deadline    DateTime?
+  createdAt   DateTime @default(now())
+}

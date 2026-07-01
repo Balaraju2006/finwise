@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinWise – CSS Styling Demo</title>
+  <style>
+
+    /* ── RESET & BASE ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #1e293b;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── SIDEBAR LAYOUT ───────────────────────────────────────────────────── */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 0 12px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #64748b;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+
+    .nav-item:hover { background: var(--bg); color: var(--text); }
+    .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+
+    /* ── MAIN CONTENT ─────────────────────────────────────────────────────── */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    /* ── DESCRIPTION CARD ─────────────────────────────────────────────────── */
+    .description-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 32px;
+      border-left: 5px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .description-card h2 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .description-card p {
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      margin-bottom: 12px;
+    }
+
+    /* ── STAT CARDS ───────────────────────────────────────────────────────── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .stat-card .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-card .amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .stat-card.income .amount { color: var(--success); }
+    .stat-card.expense .amount { color: var(--danger); }
+    .stat-card.savings .amount { color: var(--primary); }
+    .stat-card.rate .amount { color: #a855f7; }
+
+    /* ── HEALTH SCORE RING ────────────────────────────────────────────────── */
+    .advisor-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .score-ring {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) 0% 72%, var(--border) 72% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .score-ring::after {
+      content: '';
+      width: 68px;
+      height: 68px;
+      background: var(--white);
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .score-ring .score-text {
+      position: relative;
+      z-index: 1;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .advisor-info h3 { font-size: 1rem; margin-bottom: 6px; }
+    .advisor-info p { font-size: 0.88rem; color: #64748b; line-height: 1.7; }
+
+    /* ── RECOMMENDATION CARDS ─────────────────────────────────────────────── */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .rec-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid transparent;
+    }
+
+    .rec-card.high { border-top-color: var(--danger); }
+    .rec-card.medium { border-top-color: var(--warning); }
+    .rec-card.low { border-top-color: var(--success); }
+
+    .rec-card .priority {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .rec-card.high .priority { color: var(--danger); }
+    .rec-card.medium .priority { color: var(--warning); }
+    .rec-card.low .priority { color: var(--success); }
+
+    .rec-card h4 { font-size: 0.9rem; margin-bottom: 6px; }
+    .rec-card p { font-size: 0.82rem; color: #64748b; line-height: 1.6; }
+
+    /* ── PROGRESS BARS ────────────────────────────────────────────────────── */
+    .category-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .category-section h3 { font-size: 1rem; margin-bottom: 18px; }
+
+    .category-row { margin-bottom: 14px; }
+
+    .category-row .cat-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    /* ── SECTION TITLE ────────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      💰 FinWise
+      <span>AI Financial Advisor</span>
+    </div>
+    <a class="nav-item active" href="#">📊 Overview</a>
+    <a class="nav-item" href="#">💳 Transactions</a>
+    <a class="nav-item" href="#">🤖 AI Advisor</a>
+    <a class="nav-item" href="#">🎯 Goals</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- DESCRIPTION -->
+    <div class="description-card">
+      <h2>🎨 Role of CSS in FinWise</h2>
+      <p>
+        CSS (Cascading Style Sheets) is responsible for the entire visual identity and user experience of
+        the FinWise banking application. While HTML provides the structure, CSS transforms raw elements
+        into a polished, professional financial dashboard that users trust and enjoy using. In FinWise,
+        CSS handles layout using Flexbox and CSS Grid — the sidebar navigation uses Flexbox for vertical
+        stacking, while the stats row and recommendation cards use CSS Grid for responsive multi-column
+        layouts. CSS custom properties (variables) define the design system: primary indigo color, success
+        green, danger red, border radius, and shadow values are all centralized in <code>:root</code>,
+        making the entire app visually consistent.
+      </p>
+      <p>
+        Tailwind CSS is used in the actual Next.js implementation, which is a utility-first CSS framework
+        that generates optimized CSS at build time. This demo showcases the equivalent raw CSS to illustrate
+        the same concepts. Key CSS techniques used in FinWise include: hover transitions on cards
+        (transform + box-shadow), conic-gradient for the health score ring, color-coded priority borders
+        on recommendation cards (red/yellow/green), animated progress bars for category spending, and
+        responsive grid layouts that adapt to screen size. The sidebar uses position-based layout with
+        border-right separation. Every interactive element has smooth transitions to give the app a
+        premium, banking-grade feel that builds user confidence.
+      </p>
+    </div>
+
+    <!-- STATS -->
+    <p class="section-title">Financial Overview</p>
+    <div class="stats-row">
+      <div class="stat-card income">
+        <div class="label">Monthly Income</div>
+        <div class="amount">₹50,000</div>
+      </div>
+      <div class="stat-card expense">
+        <div class="label">Total Expenses</div>
+        <div class="amount">₹32,000</div>
+      </div>
+      <div class="stat-card savings">
+        <div class="label">Net Savings</div>
+        <div class="amount">₹18,000</div>
+      </div>
+      <div class="stat-card rate">
+        <div class="label">Savings Rate</div>
+        <div class="amount">36%</div>
+      </div>
+    </div>
+
+    <!-- HEALTH SCORE -->
+    <p class="section-title">AI Health Score</p>
+    <div class="advisor-card">
+      <div class="score-ring">
+        <span class="score-text">72</span>
+      </div>
+      <div class="advisor-info">
+        <h3>Financial Health: Good</h3>
+        <p>You're saving ₹18,000/month (36% rate) — above the recommended 20%. Your food spending is up 45% vs last month. Consider setting a ₹8,000 monthly food budget to stay on track.</p>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <p class="section-title">Action Plan</p>
+    <div class="rec-grid">
+      <div class="rec-card high">
+        <div class="priority">High Priority</div>
+        <h4>Cut Food Spending</h4>
+        <p>Reduce food budget to ₹8,000/month. Cook at home 4 days a week to save ₹3,000.</p>
+      </div>
+      <div class="rec-card medium">
+        <div class="priority">Medium Priority</div>
+        <h4>Start SIP Investment</h4>
+        <p>Invest ₹5,000/month in a NIFTY 50 index fund SIP for long-term wealth creation.</p>
+      </div>
+      <div class="rec-card low">
+        <div class="priority">Low Priority</div>
+        <h4>Build Emergency Fund</h4>
+        <p>Set aside ₹3,000/month until you reach ₹1,50,000 (3 months of expenses).</p>
+      </div>
+    </div>
+
+    <!-- CATEGORY BARS -->
+    <div class="category-section">
+      <h3>Spending by Category</h3>
+      <div class="category-row">
+        <div class="cat-header">
+          <span class="badge" style="background:#fed7aa;color:#c2410c">food</span>
+          <span style="font-weight:600">₹12,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:37.5%;background:#fb923c"></div>
+        </div>
+      </div>
+      <div class="category-row">
+        <div class="cat-header">
+          <span class="badge" style="background:#fbcfe8;color:#be185d">shopping</span>
+          <span style="font-weight:600">₹9,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:28%;background:#ec4899"></div>
+        </div>
+      </div>
+      <div class="category-row">
+        <div class="cat-header">
+          <span class="badge" style="background:#bfdbfe;color:#1d4ed8">transport</span>
+          <span style="font-weight:600">₹6,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:18.75%;background:#3b82f6"></div>
+        </div>
+      </div>
+      <div class="category-row">
+        <div class="cat-header">
+          <span class="badge" style="background:#d1fae5;color:#065f46">utilities</span>
+          <span style="font-weight:600">₹5,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:15.6%;background:#10b981"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>FinWise &copy; 2026 — CSS Styling Demo | Design System with CSS Variables, Grid, Flexbox</footer>
+
+</body>
+</html>

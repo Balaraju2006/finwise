@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinWise – JavaScript Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #4f46e5; --primary-light: #eef2ff;
+      --success: #22c55e; --danger: #ef4444; --warning: #f59e0b;
+      --text: #1e293b; --muted: #94a3b8; --border: #e2e8f0;
+      --bg: #f8fafc; --white: #ffffff; --radius: 12px;
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 40px 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 30px; }
+    .description-card { background: var(--white); border-radius: var(--radius); padding: 28px; margin-bottom: 32px; border-left: 5px solid var(--primary); box-shadow: var(--shadow); }
+    .description-card h2 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; }
+    .description-card p { color: #475569; font-size: 0.92rem; line-height: 1.85; margin-bottom: 12px; }
+    .section { background: var(--white); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); }
+    .section h3 { font-size: 1rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px; }
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 5px; }
+    .form-group input, .form-group select { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; outline: none; transition: border-color 0.15s; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+    .btn { padding: 10px 20px; border-radius: 8px; border: none; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-danger { background: #fee2e2; color: var(--danger); font-size: 0.8rem; padding: 4px 10px; }
+    .btn-danger:hover { background: #fecaca; }
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 10px 14px; text-align: left; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; background: var(--bg); }
+    td { padding: 10px 14px; font-size: 0.88rem; border-top: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    .amount-expense { color: var(--danger); font-weight: 600; }
+    .amount-income { color: var(--success); font-weight: 600; }
+    /* Stats */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: var(--bg); border-radius: 10px; padding: 16px; text-align: center; }
+    .stat-box .lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .stat-box .val { font-size: 1.3rem; font-weight: 700; }
+    /* Alert */
+    .alert { border-radius: 10px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .alert.warning { background: #fef3c7; border: 1px solid #fcd34d; }
+    .alert.danger { background: #fee2e2; border: 1px solid #fca5a5; }
+    .alert .alert-body strong { display: block; font-size: 0.88rem; }
+    .alert .alert-body span { font-size: 0.82rem; opacity: 0.85; }
+    .alert .dismiss { margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.1rem; opacity: 0.5; }
+    .alert .dismiss:hover { opacity: 1; }
+    /* Chat */
+    .chat-box { height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 0.88rem; line-height: 1.5; }
+    .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg.ai { background: var(--white); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: 0.9rem; outline: none; }
+    .chat-input-row input:focus { border-color: var(--primary); }
+    /* Progress */
+    .progress-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.8s ease; }
+    .cat-row { margin-bottom: 12px; }
+    .cat-header { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+    #no-tx { text-align: center; padding: 20px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1>💰 FinWise</h1>
+  <p class="subtitle">JavaScript Interactivity Demo — Live working simulation</p>
+
+  <!-- DESCRIPTION -->
+  <div class="description-card">
+    <h2>⚡ Role of JavaScript in FinWise</h2>
+    <p>
+      JavaScript is the engine that makes FinWise dynamic, interactive, and intelligent. Without JavaScript,
+      the app would be a static page with no ability to respond to user actions. In FinWise, JavaScript
+      handles every interactive behavior: adding and deleting transactions, calculating live financial
+      summaries, detecting overspending patterns, rendering smart alerts, and powering the AI chat interface.
+      On the frontend, React (which compiles to JavaScript) manages component state — when a user adds a
+      transaction, JavaScript instantly updates the stats, recalculates the savings rate, and checks alert
+      thresholds without any page reload.
+    </p>
+    <p>
+      This demo showcases the core JavaScript logic used in FinWise: a transaction manager that adds/removes
+      entries and recalculates totals in real time, a smart alert engine that detects overspending by
+      comparing weekly totals, an animated category breakdown that updates dynamically, and a simulated
+      AI chat interface. The <code>fetch()</code> API is used in the real app to communicate with the
+      NestJS backend — sending transactions, retrieving summaries, and calling the Groq AI endpoint.
+      JavaScript's <code>Array.reduce()</code>, <code>filter()</code>, and <code>sort()</code> methods
+      power the financial calculations. Event listeners handle form submissions, button clicks, and
+      keyboard input. LocalStorage persists the JWT token across page refreshes. JavaScript is what
+      transforms FinWise from a static layout into a fully functional, real-time financial advisor.
+    </p>
+  </div>
+
+  <!-- SECTION 1: LIVE TRANSACTION MANAGER -->
+  <div class="section">
+    <h3>💳 Live Transaction Manager <small style="font-size:0.75rem;color:var(--muted);font-weight:400">(Add & delete — stats update instantly)</small></h3>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Amount (₹)</label>
+        <input type="number" id="tx-amount" placeholder="e.g. 500" min="1" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="tx-category">
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="shopping">Shopping</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="utilities">Utilities</option>
+          <option value="health">Health</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="tx-type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Note</label>
+        <input type="text" id="tx-note" placeholder="e.g. Lunch at office" />
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addTransaction()">+ Add Transaction</button>
+
+    <!-- LIVE STATS -->
+    <div class="stats-row" style="margin-top:20px">
+      <div class="stat-box">
+        <div class="lbl">Income</div>
+        <div class="val" id="stat-income" style="color:var(--success)">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="lbl">Expenses</div>
+        <div class="val" id="stat-expense" style="color:var(--danger)">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="lbl">Savings</div>
+        <div class="val" id="stat-savings" style="color:var(--primary)">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="lbl">Savings Rate</div>
+        <div class="val" id="stat-rate" style="color:#a855f7">0%</div>
+      </div>
+    </div>
+
+    <!-- TRANSACTION TABLE -->
+    <table id="tx-table" style="margin-top:16px">
+      <thead>
+        <tr>
+          <th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="tx-body">
+        <tr id="no-tx"><td colspan="5" id="no-tx">No transactions yet. Add one above.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2: SMART ALERTS ENGINE -->
+  <div class="section">
+    <h3>🚨 Smart Alerts Engine <small style="font-size:0.75rem;color:var(--muted);font-weight:400">(Auto-detects from your transactions)</small></h3>
+    <div id="alerts-container">
+      <p style="color:var(--muted);font-size:0.88rem">Add transactions above — alerts will appear automatically when overspending is detected.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CATEGORY BREAKDOWN -->
+  <div class="section">
+    <h3>📊 Live Category Breakdown</h3>
+    <div id="category-breakdown">
+      <p style="color:var(--muted);font-size:0.88rem">Add expense transactions to see the breakdown.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: AI CHAT SIMULATION -->
+  <div class="section">
+    <h3>🤖 AI Advisor Chat <small style="font-size:0.75rem;color:var(--muted);font-weight:400">(Simulated — real app uses Groq Llama 3.3)</small></h3>
+    <div class="chat-box" id="chat-box">
+      <div class="msg ai">Hi! I'm FinWise AI. Ask me anything about your finances — budgeting, savings, investments, or spending habits.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask about your finances..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn btn-primary" onclick="sendChat()">Send ↑</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── DATA STORE ─────────────────────────────────────────────────────────────
+  let transactions = [];
+  let txId = 0;
+
+  const CATEGORY_COLORS = {
+    food: { bg: '#fed7aa', color: '#c2410c', bar: '#fb923c' },
+    transport: { bg: '#bfdbfe', color: '#1d4ed8', bar: '#3b82f6' },
+    shopping: { bg: '#fbcfe8', color: '#be185d', bar: '#ec4899' },
+    entertainment: { bg: '#e9d5ff', color: '#7e22ce', bar: '#a855f7' },
+    utilities: { bg: '#d1fae5', color: '#065f46', bar: '#10b981' },
+    health: { bg: '#dcfce7', color: '#15803d', bar: '#22c55e' },
+    income: { bg: '#dcfce7', color: '#15803d', bar: '#22c55e' },
+  };
+
+  // ── ADD TRANSACTION ────────────────────────────────────────────────────────
+  function addTransaction() {
+    const amount = parseFloat(document.getElementById('tx-amount').value);
+    const category = document.getElementById('tx-category').value;
+    const type = document.getElementById('tx-type').value;
+    const note = document.getElementById('tx-note').value || '—';
+
+    if (!amount || amount <= 0) {
+      alert('Please enter a valid amount.');
+      return;
+    }
+
+    const tx = {
+      id: ++txId,
+      amount,
+      category,
+      type,
+      note,
+      date: new Date().toLocaleDateString('en-IN'),
+    };
+
+    transactions.unshift(tx);
+    document.getElementById('tx-amount').value = '';
+    document.getElementById('tx-note').value = '';
+
+    renderAll();
+  }
+
+  // ── DELETE TRANSACTION ─────────────────────────────────────────────────────
+  function deleteTransaction(id) {
+    transactions = transactions.filter(t => t.id !== id);
+    renderAll();
+  }
+
+  // ── RENDER ALL ─────────────────────────────────────────────────────────────
+  function renderAll() {
+    renderTable();
+    renderStats();
+    renderAlerts();
+    renderCategories();
+  }
+
+  // ── RENDER TABLE ───────────────────────────────────────────────────────────
+  function renderTable() {
+    const tbody = document.getElementById('tx-body');
+    if (transactions.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" id="no-tx" style="text-align:center;padding:20px;color:#94a3b8">No transactions yet. Add one above.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = transactions.map(tx => {
+      const c = CATEGORY_COLORS[tx.category] || { bg: '#f1f5f9', color: '#475569' };
+      const sign = tx.type === 'income' ? '+' : '-';
+      const cls = tx.type === 'income' ? 'amount-income' : 'amount-expense';
+      return `
+        <tr>
+          <td>${tx.date}</td>
+          <td><span class="badge" style="background:${c.bg};color:${c.color}">${tx.category}</span></td>
+          <td>${tx.note}</td>
+          <td class="${cls}">${sign}₹${tx.amount.toLocaleString('en-IN')}</td>
+          <td><button class="btn btn-danger" onclick="deleteTransaction(${tx.id})">✕</button></td>
+        </tr>`;
+    }).join('');
+  }
+
+  // ── RENDER STATS ───────────────────────────────────────────────────────────
+  function renderStats() {
+    const income = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+    const expense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+    const savings = income - expense;
+    const rate = income > 0 ? ((savings / income) * 100).toFixed(1) : 0;
+
+    document.getElementById('stat-income').textContent = '₹' + income.toLocaleString('en-IN');
+    document.getElementById('stat-expense').textContent = '₹' + expense.toLocaleString('en-IN');
+    document.getElementById('stat-savings').textContent = '₹' + savings.toLocaleString('en-IN');
+    document.getElementById('stat-savings').style.color = savings >= 0 ? 'var(--primary)' : 'var(--danger)';
+    document.getElementById('stat-rate').textContent = rate + '%';
+  }
+
+  // ── RENDER ALERTS ──────────────────────────────────────────────────────────
+  function renderAlerts() {
+    const container = document.getElementById('alerts-container');
+    const alerts = [];
+
+    const income = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+    const expense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+
+    // Overspending: expenses > 80% of income
+    if (income > 0 && expense > income * 0.8) {
+      const rate = ((expense / income) * 100).toFixed(0);
+      alerts.push({
+        level: expense > income ? 'danger' : 'warning',
+        emoji: '🚨',
+        title: expense > income ? 'Spending Exceeds Income!' : 'High Spending Alert',
+        message: `You've spent ${rate}% of your income. ${expense > income ? 'You are in deficit!' : 'Only ' + (100 - rate) + '% left to save.'}`,
+        action: `Reduce expenses by ₹${Math.ceil(expense - income * 0.7).toLocaleString('en-IN')} to reach a healthy 30% savings rate.`,
+      });
+    }
+
+    // Category spike: any single category > 40% of total expenses
+    const byCategory = {};
+    transactions.filter(t => t.type === 'expense').forEach(t => {
+      byCategory[t.category] = (byCategory[t.category] || 0) + t.amount;
+    });
+    for (const [cat, amt] of Object.entries(byCategory)) {
+      if (expense > 0 && amt / expense > 0.4) {
+        alerts.push({
+          level: 'warning',
+          emoji: '📈',
+          title: `${cat.charAt(0).toUpperCase() + cat.slice(1)} Spending Spike`,
+          message: `${cat} is ${((amt / expense) * 100).toFixed(0)}% of your total expenses (₹${amt.toLocaleString('en-IN')}).`,
+          action: `Try to keep ${cat} under 30% of your total budget.`,
+        });
+        break;
+      }
+    }
+
+    if (alerts.length === 0) {
+      container.innerHTML = '<p style="color:#22c55e;font-size:0.88rem">✅ No alerts — your spending looks healthy!</p>';
+      return;
+    }
+
+    container.innerHTML = alerts.map((a, i) => `
+      <div class="alert ${a.level}" id="alert-${i}">
+        <span style="font-size:1.4rem">${a.emoji}</span>
+        <div class="alert-body">
+          <strong>${a.title}</strong>
+          <span>${a.message} 👉 ${a.action}</span>
+        </div>
+        <button class="dismiss" onclick="document.getElementById('alert-${i}').remove()">×</button>
+      </div>`).join('');
+  }
+
+  // ── RENDER CATEGORIES ──────────────────────────────────────────────────────
+  function renderCategories() {
+    const container = document.getElementById('category-breakdown');
+    const expenses = transactions.filter(t => t.type === 'expense');
+    const total = expenses.reduce((s, t) => s + t.amount, 0);
+
+    if (total === 0) {
+      container.innerHTML = '<p style="color:var(--muted);font-size:0.88rem">Add expense transactions to see the breakdown.</p>';
+      return;
+    }
+
+    const byCategory = {};
+    expenses.forEach(t => { byCategory[t.category] = (byCategory[t.category] || 0) + t.amount; });
+
+    const sorted = Object.entries(byCategory).sort(([,a],[,b]) => b - a);
+    container.innerHTML = sorted.map(([cat, amt]) => {
+      const pct = ((amt / total) * 100).toFixed(1);
+      const c = CATEGORY_COLORS[cat] || { bg: '#f1f5f9', color: '#475569', bar: '#94a3b8' };
+      return `
+        <div class="cat-row">
+          <div class="cat-header">
+            <span class="badge" style="background:${c.bg};color:${c.color}">${cat}</span>
+            <span style="font-weight:600">₹${amt.toLocaleString('en-IN')} <span style="color:var(--muted);font-weight:400">(${pct}%)</span></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%;background:${c.bar}"></div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── AI CHAT SIMULATION ─────────────────────────────────────────────────────
+  const AI_RESPONSES = {
+    'save': () => {
+      const income = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const expense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const target = income * 0.2;
+      const current = income - expense;
+      if (income === 0) return "Add your income first, then I can give you a specific savings target.";
+      return `You're currently saving ₹${current.toLocaleString('en-IN')}. To hit the 20% target, aim for ₹${target.toLocaleString('en-IN')}/month.`;
+    },
+    'spend': () => {
+      const expense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      if (expense === 0) return "No expenses recorded yet. Add some transactions to see your spending analysis.";
+      const byCategory = {};
+      transactions.filter(t => t.type === 'expense').forEach(t => { byCategory[t.category] = (byCategory[t.category] || 0) + t.amount; });
+      const top = Object.entries(byCategory).sort(([,a],[,b]) => b - a)[0];
+      return `Your biggest expense is ${top[0]} at ₹${top[1].toLocaleString('en-IN')}. That's ${((top[1]/expense)*100).toFixed(0)}% of total spending.`;
+    },
+    'sip': () => "Start a SIP with as little as ₹500/month in a NIFTY 50 index fund. Over 10 years at 12% returns, ₹5,000/month becomes ~₹11.6 lakhs.",
+    'emergency': () => "Build 3-6 months of expenses as emergency fund. Based on your spending, target ₹" + (transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0) * 4).toLocaleString('en-IN') + ".",
+    'budget': () => "Use the 50/30/20 rule: 50% needs, 30% wants, 20% savings. I can break this down for your income if you add it.",
+    'default': () => "I'm a simulated advisor. In the real FinWise app, I'm powered by Groq's Llama 3.3 70B model with full access to your transaction history.",
+  };
+
+  function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    const chatBox = document.getElementById('chat-box');
+
+    // Add user message
+    const userDiv = document.createElement('div');
+    userDiv.className = 'msg user';
+    userDiv.textContent = msg;
+    chatBox.appendChild(userDiv);
+
+    // Generate AI response
+    setTimeout(() => {
+      const lower = msg.toLowerCase();
+      let reply;
+      if (lower.includes('save') || lower.includes('saving')) reply = AI_RESPONSES['save']();
+      else if (lower.includes('spend') || lower.includes('overspend')) reply = AI_RESPONSES['spend']();
+      else if (lower.includes('sip') || lower.includes('invest')) reply = AI_RESPONSES['sip']();
+      else if (lower.includes('emergency')) reply = AI_RESPONSES['emergency']();
+      else if (lower.includes('budget') || lower.includes('rule')) reply = AI_RESPONSES['budget']();
+      else reply = AI_RESPONSES['default']();
+
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'msg ai';
+      aiDiv.textContent = reply;
+      chatBox.appendChild(aiDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 600);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

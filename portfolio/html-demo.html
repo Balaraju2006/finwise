@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinWise – HTML Structure Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; color: #1e293b; }
+    header { background: #4f46e5; color: white; padding: 20px 40px; display: flex; align-items: center; gap: 12px; }
+    header h1 { font-size: 1.8rem; }
+    header span { font-size: 0.9rem; opacity: 0.8; }
+    main { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .description { background: white; border-radius: 12px; padding: 28px; margin-bottom: 30px; border-left: 5px solid #4f46e5; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .description h2 { color: #4f46e5; margin-bottom: 12px; font-size: 1.2rem; }
+    .description p { line-height: 1.8; color: #475569; font-size: 0.95rem; }
+    .section-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin: 30px 0 14px; }
+    .dashboard-card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: white; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .stat-card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 6px; }
+    .stat-card .value { font-size: 1.6rem; font-weight: 700; color: #4f46e5; }
+    .alert-box { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+    .alert-box .emoji { font-size: 1.4rem; }
+    .alert-box .text strong { display: block; font-size: 0.9rem; color: #92400e; }
+    .alert-box .text span { font-size: 0.85rem; color: #b45309; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    thead { background: #f8fafc; }
+    th { padding: 12px 16px; text-align: left; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; }
+    td { padding: 12px 16px; font-size: 0.9rem; border-top: 1px solid #f1f5f9; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge.food { background: #fed7aa; color: #c2410c; }
+    .badge.transport { background: #bfdbfe; color: #1d4ed8; }
+    .badge.shopping { background: #fbcfe8; color: #be185d; }
+    .amount.expense { color: #ef4444; font-weight: 600; }
+    .amount.income { color: #22c55e; font-weight: 600; }
+    footer { text-align: center; padding: 30px; color: #94a3b8; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>💰 FinWise</h1>
+      <span>AI-Powered Personal Financial Advisor</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- DESCRIPTION SECTION -->
+    <article class="description">
+      <h2>📄 Role of HTML in FinWise</h2>
+      <p>
+        HTML (HyperText Markup Language) forms the structural backbone of the FinWise banking application.
+        Every screen the user interacts with — from the login form to the AI advisor dashboard — is built
+        on a foundation of semantic HTML elements. In FinWise, HTML is used to define the layout of the
+        financial dashboard, structure transaction tables, create input forms for adding expenses, and
+        organize navigation menus. Semantic tags like <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>,
+        <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;table&gt;</code> are used
+        throughout to ensure the content is meaningful, accessible, and SEO-friendly.
+      </p>
+      <br />
+      <p>
+        In the context of this project, HTML defines the skeleton of the dashboard overview page, which
+        displays the user's monthly income, total expenses, net savings, and savings rate as stat cards.
+        The transaction history is rendered as an HTML table with columns for date, category, note, and
+        amount. Smart alert banners are structured as <code>&lt;div&gt;</code> elements with semantic roles.
+        The AI Advisor page uses HTML forms for the chat input and structured <code>&lt;ul&gt;</code> lists
+        for displaying insights and recommendations. HTML also powers the registration and login forms,
+        collecting user data like name, email, password, and monthly income. Without HTML, none of the
+        visual interface would exist — it is the foundation upon which CSS styling and JavaScript
+        interactivity are layered to create the complete FinWise experience.
+      </p>
+    </article>
+
+    <!-- SMART ALERT -->
+    <p class="section-title">🚨 Smart Alert Banner</p>
+    <div class="alert-box">
+      <div class="emoji">⚠️</div>
+      <div class="text">
+        <strong>Weekly Overspending Alert</strong>
+        <span>You've spent ₹8,000 this week — 60% more than last week's ₹5,000. Cut ₹428/day to get back on track.</span>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <p class="section-title">📊 Financial Stats</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Monthly Income</div>
+        <div class="value">₹50,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Total Expenses</div>
+        <div class="value" style="color:#ef4444">₹32,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Net Savings</div>
+        <div class="value" style="color:#22c55e">₹18,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Savings Rate</div>
+        <div class="value" style="color:#a855f7">36%</div>
+      </div>
+    </div>
+
+    <!-- TRANSACTION TABLE -->
+    <p class="section-title">💳 Transaction History</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Note</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>08 Apr 2026</td>
+          <td><span class="badge food">food</span></td>
+          <td>Lunch at office</td>
+          <td class="amount expense">-₹350</td>
+        </tr>
+        <tr>
+          <td>07 Apr 2026</td>
+          <td><span class="badge transport">transport</span></td>
+          <td>Uber to airport</td>
+          <td class="amount expense">-₹620</td>
+        </tr>
+        <tr>
+          <td>06 Apr 2026</td>
+          <td><span class="badge shopping">shopping</span></td>
+          <td>Amazon order</td>
+          <td class="amount expense">-₹1,200</td>
+        </tr>
+        <tr>
+          <td>01 Apr 2026</td>
+          <td><span class="badge" style="background:#dcfce7;color:#15803d">income</span></td>
+          <td>April Salary</td>
+          <td class="amount income">+₹50,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <footer>
+    <p>FinWise &copy; 2026 — HTML Structure Demo | Built with semantic HTML5</p>
+  </footer>
+
+</body>
+</html>
