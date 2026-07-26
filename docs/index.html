@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bala Raju – Full Stack Developer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --border: #2a2a40;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --success: #22c55e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(15,15,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 20px 60px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(99,102,241,0.15) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: var(--primary);
+      padding: 6px 16px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 20px; letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #6366f1, #a855f7, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 520px; margin: 0 auto 32px;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--primary); color: white;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 20px; max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--primary); margin-bottom: 10px;
+    }
+    .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 40px; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 14px; font-size: 0.95rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; text-align: center;
+    }
+    .stat-box .num { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 12px; text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .skill-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .skill-card .name { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+
+    /* ── PROJECT ── */
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; margin-bottom: 24px;
+      transition: border-color 0.2s; position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+    }
+    .project-card:hover { border-color: var(--primary); }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 12px; }
+    .project-name { font-size: 1.3rem; font-weight: 800; }
+    .project-links { display: flex; gap: 10px; }
+    .project-link {
+      padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border); color: var(--muted);
+      transition: all 0.15s;
+    }
+    .project-link:hover { border-color: var(--primary); color: var(--primary); }
+    .project-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 20px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag {
+      background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
+      color: #a5b4fc; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    }
+    .project-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .project-features li {
+      font-size: 0.85rem; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .project-features li::before { content: '→'; color: var(--primary); flex-shrink: 0; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    .contact-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 50px 40px; max-width: 600px; margin: 0 auto;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 28px; }
+    .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px;
+      background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
+      color: #a5b4fc; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { background: rgba(99,102,241,0.2); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 30px 20px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+    }
+
+    /* ── TYPING ANIMATION ── */
+    .typing::after {
+      content: '|'; animation: blink 0.8s infinite; color: var(--primary);
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .project-features { grid-template-columns: 1fr; }
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BR</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">👋 Available for opportunities</div>
+    <h1>Hi, I'm <span>Bala Raju</span></h1>
+    <p class="hero-sub">Full Stack Developer building intelligent web applications with modern frameworks and AI integration.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/Balaraju2006" target="_blank" class="btn btn-outline">GitHub Profile</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a passionate Full Stack Developer with hands-on experience building real-world applications using modern web technologies. I enjoy solving complex problems and turning ideas into fully functional products.</p>
+        <p>My focus is on building scalable, user-friendly applications with clean architecture. I have experience across the entire stack — from designing database schemas to building REST APIs to crafting polished frontend interfaces.</p>
+        <p>I'm particularly interested in AI integration, financial technology, and creating tools that have a real impact on people's everyday lives.</p>
+        <a href="https://github.com/Balaraju2006" target="_blank" class="btn btn-primary" style="display:inline-block;margin-top:8px">View GitHub →</a>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box"><div class="num">1+</div><div class="lbl">Projects Built</div></div>
+        <div class="stat-box"><div class="num">5+</div><div class="lbl">Technologies</div></div>
+        <div class="stat-box"><div class="num">AI</div><div class="lbl">Integrated</div></div>
+        <div class="stat-box"><div class="num">Full</div><div class="lbl">Stack</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">Technical Skills</p>
+    <h2 class="section-title">What I Work With</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="icon">⚛️</div><div class="name">Next.js / React</div></div>
+      <div class="skill-card"><div class="icon">🟦</div><div class="name">TypeScript</div></div>
+      <div class="skill-card"><div class="icon">🎨</div><div class="name">Tailwind CSS</div></div>
+      <div class="skill-card"><div class="icon">🟢</div><div class="name">Node.js</div></div>
+      <div class="skill-card"><div class="icon">🏗️</div><div class="name">NestJS</div></div>
+      <div class="skill-card"><div class="icon">🗄️</div><div class="name">PostgreSQL</div></div>
+      <div class="skill-card"><div class="icon">🔷</div><div class="name">Prisma ORM</div></div>
+      <div class="skill-card"><div class="icon">🤖</div><div class="name">LangChain / AI</div></div>
+      <div class="skill-card"><div class="icon">🔐</div><div class="name">JWT / Auth</div></div>
+      <div class="skill-card"><div class="icon">🐙</div><div class="name">Git / GitHub</div></div>
+      <div class="skill-card"><div class="icon">🌐</div><div class="name">REST APIs</div></div>
+      <div class="skill-card"><div class="icon">☁️</div><div class="name">Neon / Cloud DB</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">What I've Built</h2>
+
+    <!-- FINWISE -->
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">💰 FinWise — AI Financial Advisor</div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Balaraju2006/finwise" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        A full-stack banking app with an embedded AI personal financial advisor. Provides every user with
+        tailored guidance based on their actual spending habits, savings rate, and financial goals —
+        powered by Groq's Llama 3.3 70B model via LangChain. Built for Indian users with ₹-specific
+        advice covering SIP, PPF, emergency funds, and the 50/30/20 budgeting rule.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Next.js 15</span>
+        <span class="tag">NestJS</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Prisma</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">Groq AI</span>
+        <span class="tag">JWT Auth</span>
+        <span class="tag">Tailwind CSS</span>
+      </div>
+      <ul class="project-features">
+        <li>JWT authentication with bcrypt password hashing</li>
+        <li>Transaction tracking with 7 expense categories</li>
+        <li>AI health score (0–100) with actionable recommendations</li>
+        <li>Conversational AI chat with per-user memory</li>
+        <li>Smart alerts engine — detects overspending patterns</li>
+        <li>Real-time savings rate & category breakdown</li>
+        <li>Monthly savings goal tracking with progress</li>
+        <li>Cloud PostgreSQL via Neon serverless adapter</li>
+      </ul>
+    </div>
+
+    <!-- PORTFOLIO DEMOS -->
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">🎨 Web Tech Portfolio Demos</div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Balaraju2006/finwise/tree/main/portfolio" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        Three standalone interactive demos showcasing core web technologies — HTML structure, CSS design systems,
+        and JavaScript interactivity — all built around the FinWise banking app theme.
+      </p>
+      <div class="project-tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Vanilla JavaScript</span>
+        <span class="tag">Flexbox</span>
+        <span class="tag">CSS Grid</span>
+      </div>
+      <ul class="project-features">
+        <li>Semantic HTML5 dashboard structure</li>
+        <li>CSS variables design system with dark theme</li>
+        <li>Live transaction manager with real-time stats</li>
+        <li>Smart alerts that fire from spending data</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-card">
+      <p>I'm open to full-time roles, internships, and freelance projects. Feel free to reach out!</p>
+      <div class="contact-links">
+        <a href="https://github.com/Balaraju2006" target="_blank" class="contact-link">
+          🐙 GitHub
+        </a>
+        <a href="mailto:balar@finwise.com" class="contact-link">
+          ✉️ Email
+        </a>
+        <a href="https://linkedin.com/in/balaraju" target="_blank" class="contact-link">
+          💼 LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Bala Raju · <a href="https://github.com/Balaraju2006" style="color:var(--primary);text-decoration:none">github.com/Balaraju2006</a></p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
